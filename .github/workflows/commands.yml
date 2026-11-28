@@ -1,0 +1,14 @@
+on: 
+    workflow_dispatch:
+
+
+jobs:
+    commands_example:
+        runs-on: ubuntu-22.04
+        steps:
+            - name: ex1
+              run: |
+                deprecated=true
+                if [[ $deprecated ]]; then
+                  echo "::warning::Deprecated function found"
+                fi
