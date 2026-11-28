@@ -26,6 +26,7 @@ jobs:
 
             - name: check if a file exists
               run: |
+                echo "::debug::finding config.yaml file ... "
                 if [ -f "config.yaml" ]; then
                   echo "::debug::config.yaml exists"
                 else
