@@ -16,8 +16,19 @@ jobs:
             
             - name: set api key
               run: |
-                echo "API_KEY=12345" >> $GITHUB_ENV # any variable put in this special variable , we can acess it from other step after that
+                echo "API_KEY=12345" >> $GITHUB_ENV 
+                # any variable put in this special variable , we can acess it from other step after that
+                # note: by default , each step has a seperated variables.
             
             - name: user api key
               run: |
                 echo "using api key : $API_KEY"
+
+            - name: check if a file exists
+              run: |
+                if [ -f "config.yaml" ]; then
+                  echo "::debug::config.yaml exists"
+                else
+                  echo "::error::config.yaml is missing"
+
+        
