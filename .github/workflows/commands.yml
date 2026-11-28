@@ -12,3 +12,12 @@ jobs:
                 if [[ $deprecated ]]; then
                   echo "::warning::Deprecated function found"
                 fi
+                # ::warning:: , is a global defined word in github  , its display the warning in specific section at github console
+            
+            - name: set api key
+              run: |
+                echo "API_KEY=12345" >> $GITHUB_ENV # any variable put in this special variable , we can acess it from other step after that
+            
+            - name: user api key
+              run: |
+                echo "using api key : $API_KEY"
