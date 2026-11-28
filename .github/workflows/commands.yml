@@ -24,6 +24,11 @@ jobs:
               run: |
                 echo "using api key : $API_KEY"
 
+            - name: Hide sensitive information
+              run: |
+                echo "::add-mask::$API_KEY"
+                echo "using api key $API_KEY"
+            
             - name: check if a file exists
               run: |
                 echo "::debug::finding config.yaml file ... "
